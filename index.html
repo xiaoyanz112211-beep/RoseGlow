@@ -3,52 +3,184 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoseGlow</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Kado Digital</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent2: #fb7185;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #111827, #0f172a 55%, #1e293b);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--accent2);
+      background: rgba(255,255,255,0.04);
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    h1 {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card {
+      background: rgba(17,24,39,0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      outline: none;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(249,115,22,0.15);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 16px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.95;
+    }
+
+    #result {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: #d1fae5;
+      display: none;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="script.js"></script>
-  <main class="hero">
-    <section class="hero-card">
-      <div class="badge">🌸 Free Gift Creator</div>
-      <h1>Buat Kado Digital yang Cantik</h1>
-      <p>
-        Buat kartu kado romantis, manis, dan elegan. Kirim link-nya ke siapa pun.
-      </p>
+  <div class="container">
+    <section class="hero">
+      <div class="badge">Kado-Digital</div>
+      <h1>Buat Kado<br />dengan Cepat</h1>
+      <p>Isi nama, pesan, dan tema lalu simpan ke Supabase.</p>
+    </section>
 
-      <form id="kado-form" class="form">
+    <section class="card">
+      <form id="kado-form">
         <div class="field">
-          <label for="nama">Nama Penerima</label>
-          <input id="nama" type="text" placeholder="Contoh: Dipa" required />
+          <label for="nama">Nama</label>
+          <input id="nama" type="text" placeholder="Masukkan nama" autocomplete="off" />
         </div>
 
         <div class="field">
-          <label for="pesan">Pesan Kamu</label>
-          <textarea id="pesan" rows="5" placeholder="Tulis pesan spesial..." required></textarea>
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" placeholder="Tulis pesan kado"></textarea>
         </div>
 
         <div class="field">
-          <label for="tema">Tema Bunga</label>
+          <label for="tema">Tema</label>
           <select id="tema">
-            <option value="pink">Pink 💕</option>
-            <option value="red">Red 🌹</option>
-            <option value="white">White 🌸</option>
-            <option value="purple">Purple 💜</option>
-            <option value="blue">Blue 💙</option>
+            <option value="pink">Pink</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="purple">Purple</option>
           </select>
         </div>
 
-        <button type="submit" class="btn primary">Buat Kado Sekarang</button>
+        <button type="submit">Buat Kado Sekarang</button>
       </form>
 
-      <div id="result" class="result hidden"></div>
+      <div id="result" class="hidden"></div>
     </section>
 
-    <div class="floating floating-1">✿</div>
-    <div class="floating floating-2">✿</div>
-    <div class="floating floating-3">✿</div>
-  </main>
+    <div class="footer">
+      Pastikan Supabase CDN dan script.js sudah dipasang di bawah.
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
