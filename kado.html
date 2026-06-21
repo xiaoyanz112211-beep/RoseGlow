@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kado Digital</title>
+  <link rel="stylesheet" href="style-kado.css" />
+</head>
+<body class="bg-pink">
+  <main class="gift-wrap">
+    <section class="card open-screen active" id="intro-page">
+      <div class="card-inner">
+        <div class="flower-ring">🌷</div>
+        <h1 id="judul">Untuk Kamu 💕</h1>
+        <p id="nama-penerima">Seseorang yang spesial</p>
+        <button class="btn" onclick="bukaIntro()">Buka Kadonya</button>
+      </div>
+    </section>
+
+    <section class="card gift-screen" id="flower-page">
+      <div class="gift-inner" id="flower">
+        <div class="topline">✨ Special Gift ✨</div>
+        <h2 id="nama-display"></h2>
+        <p id="pesan"></p>
+        <div class="actions">
+          <button class="btn" onclick="playMusik()">Putar Musik</button>
+        </div>
+        <audio id="musik" src="music.mp3" preload="auto"></audio>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="kado-script.js"></script>
+</body>
+</html>

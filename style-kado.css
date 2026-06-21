@@ -1,0 +1,134 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+  min-height: 100vh;
+  transition: background .35s ease;
+  overflow: hidden;
+}
+
+.bg-pink { background: radial-gradient(circle at top, #fff2f8 0%, #ffd9e9 55%, #f8bfd6 100%); }
+.bg-red { background: radial-gradient(circle at top, #fff0f0 0%, #ffd0d0 55%, #f4aaaa 100%); }
+.bg-white { background: radial-gradient(circle at top, #ffffff 0%, #f5f5f5 55%, #e8e8e8 100%); }
+.bg-purple { background: radial-gradient(circle at top, #f7f0ff 0%, #e4d2ff 55%, #cdb0ff 100%); }
+.bg-blue { background: radial-gradient(circle at top, #eef8ff 0%, #d7efff 55%, #b8dcff 100%); }
+
+.gift-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: 100%;
+  max-width: 660px;
+  display: none;
+}
+
+.active {
+  display: grid;
+  place-items: center;
+}
+
+.open-screen .card-inner,
+.gift-screen .gift-inner {
+  width: 100%;
+  background: rgba(255,255,255,0.76);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.72);
+  border-radius: 34px;
+  padding: 34px;
+  box-shadow: 0 22px 60px rgba(124, 58, 102, 0.18);
+  text-align: center;
+}
+
+.flower-ring {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ff7fb2, #ffd0e1);
+  color: white;
+  font-size: 42px;
+  box-shadow: inset 0 0 0 10px rgba(255,255,255,0.26);
+}
+
+.topline {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.7);
+  color: #d34f8d;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+h1, h2 {
+  margin: 0 0 14px;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+p {
+  margin: 0 auto 20px;
+  max-width: 52ch;
+  line-height: 1.85;
+  color: #5f4b5d;
+  white-space: pre-wrap;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 800;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff6ea8, #ff8ec5);
+  color: white;
+  box-shadow: 0 14px 30px rgba(255,110,168,0.28);
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+#flower {
+  position: relative;
+  overflow: hidden;
+}
+
+#flower::before,
+#flower::after {
+  content: "✿";
+  position: absolute;
+  font-size: 54px;
+  opacity: .16;
+  animation: drift 11s linear infinite;
+}
+
+#flower::before { left: 20px; top: 18px; }
+#flower::after { right: 18px; bottom: 10px; animation-delay: 3s; }
+
+@keyframes drift {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-80px) rotate(18deg); }
+}
+
+@media (max-width: 640px) {
+  .open-screen .card-inner,
+  .gift-screen .gift-inner {
+    padding: 24px;
+    border-radius: 28px;
+  }
+}
